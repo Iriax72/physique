@@ -23,13 +23,13 @@ const matieres = [];
 matieres.push(
     new Matiere(
         50,
-        -0.004,
+        0,
         new Vector2D(20, 30),
         Vector2D.zero,
     ),
     new Matiere(
         2,
-        0.0009,
+        8,
         new Vector2D(30, 120),
         new Vector2D(-2, 4),
         'white'
