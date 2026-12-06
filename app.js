@@ -30,7 +30,7 @@ matieres.push(
     new Matiere(
         2,
         8,
-        new Vector2D(30, 120),
+        new Vector2D(300, 320),
         new Vector2D(-2, 4),
         'white'
     )
