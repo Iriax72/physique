@@ -82,7 +82,7 @@ setInterval(() => {
             && matiere.r.y < canvas.height
         )) return;
         ctx.fillStyle = matiere.color;
-        ctx.fillRect(matiere.r.x - 0.5, matiere.r.y - 0.5, 1, 1);
+        ctx.fillRect(matiere.r.x - 2, matiere.r.y - 2, 4, 4);
     })
 }, drawInterval);
 
@@ -101,10 +101,10 @@ setInterval(() => {
         const a = Fres.scale(1 / matiere.m);
 
         // Mettre à jour la vitesse
-        matiere.v.add(a * updateInterval);
+        matiere.v = matiere.v.add(a.scale(updateInterval));
 
         // Mettre à jour la position
-        matiere.r.add(matiere.v * updateInterval);
+        matiere.r = matiere.r.add(matiere.v.scale(updateInterval));
 
     });
 }, updateInterval);
