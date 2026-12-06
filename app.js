@@ -26,12 +26,14 @@ matieres.push(
         0,
         new Vector2D(20, 30),
         Vector2D.zero,
+        20,
     ),
     new Matiere(
         2,
         8,
         new Vector2D(300, 320),
         new Vector2D(-2, 4),
+        9,
         'white'
     )
 );
@@ -82,7 +84,7 @@ setInterval(() => {
             && matiere.r.y < canvas.height
         )) return;
         ctx.fillStyle = matiere.color;
-        ctx.fillRect(matiere.r.x - 2, matiere.r.y - 2, 4, 4);
+        ctx.fillRect(matiere.r.x - matiere.radius/2, matiere.r.y - matiere.radius/2, matiere.radius, matiere.radius);
     })
 }, drawInterval);
 
