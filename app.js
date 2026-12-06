@@ -10,8 +10,8 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 // Settings
-const drawInterval = 100; // [ms]
-const updateInterval = 400; // [ms]
+const drawInterval = 0.1; // [s]
+const updateInterval = 0.4; // [s]
 
 // Constantes
 const G = 0.00000000006674;
@@ -86,7 +86,7 @@ setInterval(() => {
         ctx.fillStyle = matiere.color;
         ctx.fillRect(matiere.r.x - matiere.radius/2, matiere.r.y - matiere.radius/2, matiere.radius, matiere.radius);
     })
-}, drawInterval);
+}, drawInterval * 1000);
 
 // Boucle de physique
 setInterval(() => {
@@ -109,4 +109,4 @@ setInterval(() => {
         matiere.r = matiere.r.add(matiere.v.scale(updateInterval));
 
     });
-}, updateInterval);
+}, updateInterval * 1000);
