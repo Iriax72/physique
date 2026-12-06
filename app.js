@@ -14,8 +14,8 @@ const drawInterval = 100; // [ms]
 const updateInterval = 400; // [ms]
 
 // Constantes
-const G = 11;
-const K = 22;
+const G = 0.00000000006674;
+const K = 8988000000;
 
 const matieres = [];
 
@@ -23,14 +23,14 @@ const matieres = [];
 matieres.push(
     new Matiere(
         50,
-        -20,
+        -0.004,
         new Vector2D(20, 30),
         Vector2D.zero,
     ),
     new Matiere(
         2,
-        20,
-        new Vector2D(-30, -30),
+        0.0009,
+        new Vector2D(30, 120),
         new Vector2D(-2, 4),
         'white'
     )
@@ -91,7 +91,7 @@ setInterval(() => {
     matieres.forEach(matiere => {
 
         // Calculer les forces
-        const Fres = Vector2D.zero;
+        let Fres = Vector2D.zero;
         matieres.filter(m => m !== matiere).forEach(m => {
             Fres = Fres.add(gravityForce(m, matiere));
             Fres = Fres.add(coulombForce(m, matiere));

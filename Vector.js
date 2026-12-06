@@ -25,4 +25,9 @@ export class Vector2D {
     scale(s) {
         return new Vector2D(this.x * s, this.y * s);
     }
+
+    // Meme intensité et direction, autre sens
+    reverse() {
+        return this.scale(-1);
+    }
 }
