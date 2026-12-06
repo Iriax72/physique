@@ -22,14 +22,14 @@ const matieres = [];
 // Valeurs au bol pour tester :
 matieres.push(
     new Matiere(
-        5000000000,
+        500000000000,
         0,
         new Vector2D(20, 30),
         Vector2D.zero,
         20,
     ),
     new Matiere(
-        250000,
+        50000000000,
         8,
         new Vector2D(300, 320),
         new Vector2D(-2, 4),
