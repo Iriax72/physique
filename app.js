@@ -38,7 +38,7 @@ matieres.push(
 
 // Utilitaire
 function dist (m1, m2) {
-    return m1.r.add(-m2.r).norm();
+    return m1.r.soustr(m2.r).norm();
 }
 
 // Forces
@@ -50,7 +50,7 @@ function dist (m1, m2) {
  */
 function gravityForce (m1, m2) {
     const intencity = G * m1.m * m2.m / dist(m1, m2)**2;
-    const dir = m1.r.add(-m2.r).normalize();
+    const dir = m1.r.soustr(m2.r).normalize();
 
     return dir.scale(intencity);
 }
@@ -63,7 +63,7 @@ function gravityForce (m1, m2) {
  */
 function coulombForce (q1, q2) {
     const intencity = K * q1.q * q2.q / dist(q1, q2)**2;
-    const dir = q1.r.add(-q2.r).normalize();
+    const dir = q1.r.soustr(q2.r).normalize();
 
     return dir.scale(intencity);
 }

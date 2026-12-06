@@ -21,6 +21,11 @@ export class Vector2D {
         return new Vector2D(this.x + v2.x, this.y + v2.y)
     }
 
+    // Soutraction
+    soustr(v2) {
+        return this.add(v2.reverse());
+    }
+
     // Produit scalaire
     scale(s) {
         return new Vector2D(this.x * s, this.y * s);
