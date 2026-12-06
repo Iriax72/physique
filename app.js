@@ -1,0 +1,110 @@
+import { Vector2D } from "./Vector.js";
+import { Matiere } from "./Matiere.js";
+
+// Références DOM
+const canvas = document.querySelector('#simulation-canvas');
+const ctx = canvas.getContext('2d');
+
+// init
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Settings
+const drawInterval = 100; // [ms]
+const updateInterval = 400; // [ms]
+
+// Constantes
+const G = 11;
+const K = 22;
+
+const matieres = [];
+
+// Valeurs au bol pour tester :
+matieres.push(
+    new Matiere(
+        50,
+        -20,
+        new Vector2D(20, 30),
+        Vector2D.zero,
+    ),
+    new Matiere(
+        2,
+        20,
+        new Vector2D(-30, -30),
+        new Vector2D(-2, 4),
+        'white'
+    )
+);
+
+// Utilitaire
+function dist (m1, m2) {
+    return m1.r.add(-m2.r).norm();
+}
+
+// Forces
+/**
+ * gravityForce
+ * @param {Matiere} m1 
+ * @param {Matiere} m2 
+ * @returns La force de gravité que m1 exerce sur m2 (vectorielle)
+ */
+function gravityForce (m1, m2) {
+    const intencity = G * m1.m * m2.m / dist(m1, m2)**2;
+    const dir = m1.r.add(-m2.r).normalize();
+
+    return dir.scale(intencity);
+}
+
+/**
+ * coulombForce
+ * @param {Matiere} q1 
+ * @param {Matiere} q2 
+ * @returns La force de coulomb que q1 exerce sur q2 (vectorielle)
+ */
+function coulombForce (q1, q2) {
+    const intencity = K * q1.q * q2.q / dist(q1, q2)**2;
+    const dir = q1.r.add(-q2.r).normalize();
+
+    return dir.scale(intencity);
+}
+
+// Boucle de dessin
+setInterval(() => {
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.height);
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
+
+    matieres.forEach(matiere => {
+        if (!(
+            0 < matiere.r.x
+            && matiere.r.x < canvas.width
+            && 0 < matiere.r.y
+            && matiere.r.y < canvas.height
+        )) return;
+        ctx.fillStyle = matiere.color;
+        ctx.fillRect(matiere.r.x - 0.5, matiere.r.y - 0.5, 1, 1);
+    })
+}, drawInterval);
+
+// Boucle de physique
+setInterval(() => {
+    matieres.forEach(matiere => {
+
+        // Calculer les forces
+        const Fres = Vector2D.zero;
+        matieres.filter(m => m !== matiere).forEach(m => {
+            Fres = Fres.add(gravityForce(m, matiere));
+            Fres = Fres.add(coulombForce(m, matiere));
+        });
+
+        // Calculer l'accélaration
+        const a = Fres.scale(1 / matiere.m);
+
+        // Mettre à jour la vitesse
+        matiere.v.add(a * updateInterval);
+
+        // Mettre à jour la position
+        matiere.r.add(matiere.v * updateInterval);
+
+    });
+}, updateInterval);
