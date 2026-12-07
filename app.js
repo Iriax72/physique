@@ -32,9 +32,8 @@ matieres.push(
         50000000000,
         8,
         new Vector2D(300, 320),
-        new Vector2D(-2, 4),
-        9,
-        'white'
+        Vector2D(-2, 4).zero,
+        9
     )
 );
 
