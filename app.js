@@ -13,7 +13,7 @@ canvas.height = window.innerHeight;
 const drawInterval = 0.1; // [s]
 const updateInterval = 0.4; // [s]
 const echelleDist = 10e8; // [m/px]
-const echelleTemps = 60 * 60; // secondes simulées par secondes réeles
+const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
 
 // Constantes
 const G = 6.674e-11;
