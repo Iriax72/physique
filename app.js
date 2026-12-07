@@ -1,3 +1,4 @@
+import { gravityForce, coulombForce } from "./physics.js";
 import { Vector2D } from "./Vector.js";
 import { Matiere } from "./Matiere.js";
 
@@ -13,10 +14,6 @@ const drawInterval = 0.05; // [s]
 const updateInterval = 0.05; // [s]
 const echelleDist = 10e8; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
-
-// Constantes
-const G = 6.674e-11;
-const K = 8.988e9;
 
 // Init
 canvas.width = window.innerWidth;
@@ -44,38 +41,6 @@ matieres.push(
         25
     )
 );
-
-// Utilitaire
-function dist (m1, m2) {
-    return m1.r.soustr(m2.r).norm();
-}
-
-// Forces
-/**
- * gravityForce
- * @param {Matiere} m1 
- * @param {Matiere} m2 
- * @returns La force de gravité que m1 exerce sur m2 (vectorielle)
- */
-function gravityForce (m1, m2) {
-    const intencity = G * m1.m * m2.m / dist(m1, m2)**2;
-    const dir = m1.r.soustr(m2.r).normalize();
-
-    return dir.scale(intencity);
-}
-
-/**
- * coulombForce
- * @param {Matiere} q1 
- * @param {Matiere} q2 
- * @returns La force de coulomb que q1 exerce sur q2 (vectorielle)
- */
-function coulombForce (q1, q2) {
-    const intencity = K * q1.q * q2.q / dist(q1, q2)**2;
-    const dir = q1.r.soustr(q2.r).normalize();
-
-    return dir.scale(intencity);
-}
 
 // Boucle de dessin
 setInterval(() => {
