@@ -21,9 +21,9 @@ const K = 8.988e9;
 // Init
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-distEchelleImg.height = 50; // [px]
+distEchelleImg.height = 25; // [px]
 distEchelleImg.width = Math.min(Math.max(60, 1/echelleDist), canvas.width / 2); // [px]
-distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) + ' mètre: ';
+distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) / 1000 + ' km: ';
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 const matieres = [];
 
@@ -87,18 +87,21 @@ setInterval(() => {
         const xPos = matiere.r.x / echelleDist;
         const yPos = matiere.r.y / echelleDist;
         if (!(
-            0 < xPos
-            && xPos < canvas.width
-            && 0 < yPos
-            && yPos < canvas.height
+            0 < xPos + matiere.radius
+            && xPos - matiere.radius < canvas.width
+            && 0 < yPos + matiere.radius
+            && yPos - matiere.radius < canvas.height
         )) return;
         ctx.fillStyle = matiere.color;
-        ctx.fillRect(
+        ctx.beginPath;
+        ctx.arc(
             matiere.r.x / echelleDist - matiere.radius / 2,
             matiere.r.y / echelleDist - matiere.radius / 2,
             matiere.radius,
-            matiere.radius
+            0,
+            2 * MathPI
         );
+        ctx.fill();
     })
 }, drawInterval * 1000);
 
