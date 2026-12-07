@@ -10,8 +10,8 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 // Settings
-const drawInterval = 0.1; // [s]
-const updateInterval = 0.4; // [s]
+const drawInterval = 0.05; // [s]
+const updateInterval = 0.05; // [s]
 const echelleDist = 10e8; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
 
