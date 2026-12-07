@@ -4,10 +4,9 @@ import { Matiere } from "./Matiere.js";
 // Références DOM
 const canvas = document.querySelector('#simulation-canvas');
 const ctx = canvas.getContext('2d');
-
-// init
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+const distEchelleSpan = document.querySelector('#dist-span');
+const distEchelleImg = document.querySelector('#dist-img');
+const timeEchelleP = document.querySelector('#time');
 
 // Settings
 const drawInterval = 0.05; // [s]
@@ -19,6 +18,13 @@ const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réel
 const G = 6.674e-11;
 const K = 8.988e9;
 
+// Init
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+distEchelleImg.height = 50; // [px]
+distEchelleImg.width = Math.min(Math.max(60, 1/echelleDist), canvas.width / 2); // [px]
+distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) + ' mètre: ';
+timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 const matieres = [];
 
 // Valeurs au bol pour tester :
