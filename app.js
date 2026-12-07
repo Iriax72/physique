@@ -12,28 +12,30 @@ canvas.height = window.innerHeight;
 // Settings
 const drawInterval = 0.1; // [s]
 const updateInterval = 0.4; // [s]
+const echelleDist = 10e8; // [m/px]
+const echelleTemps = 60 * 60; // secondes simulées par secondes réeles
 
 // Constantes
-const G = 0.00000000006674;
-const K = 8988000000;
+const G = 6.674e-11;
+const K = 8.988e9;
 
 const matieres = [];
 
 // Valeurs au bol pour tester :
 matieres.push(
     new Matiere(
-        500000000000,
+        5.2722e24,
         0,
-        new Vector2D(20, 30),
-        Vector2D.zero,
-        20,
+        new Vector2D(2 * 1.50e11, 1.50e11),
+        new Vector2D(0, 2.9722e4),
+        8,
     ),
     new Matiere(
-        50000000000,
+        1.9884e30,
         8,
-        new Vector2D(300, 320),
-        Vector2D(-2, 4).zero,
-        9
+        new Vector2D(1.50e11, 1.50e11),
+        Vector2D.zero,
+        25
     )
 );
 
@@ -76,21 +78,27 @@ setInterval(() => {
     ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
 
     matieres.forEach(matiere => {
+        const xPos = matiere.r.x / echelleDist;
+        const yPos = matiere.r.y / echelleDist;
         if (!(
-            0 < matiere.r.x
-            && matiere.r.x < canvas.width
-            && 0 < matiere.r.y
-            && matiere.r.y < canvas.height
+            0 < xPos
+            && xPos < canvas.width
+            && 0 < yPos
+            && yPos < canvas.height
         )) return;
         ctx.fillStyle = matiere.color;
-        ctx.fillRect(matiere.r.x - matiere.radius/2, matiere.r.y - matiere.radius/2, matiere.radius, matiere.radius);
+        ctx.fillRect(
+            matiere.r.x / echelleDist - matiere.radius / 2,
+            matiere.r.y / echelleDist - matiere.radius / 2,
+            matiere.radius,
+            matiere.radius
+        );
     })
 }, drawInterval * 1000);
 
 // Boucle de physique
 setInterval(() => {
     matieres.forEach(matiere => {
-
         // Calculer les forces
         let Fres = Vector2D.zero;
         matieres.filter(m => m !== matiere).forEach(m => {
@@ -100,12 +108,13 @@ setInterval(() => {
 
         // Calculer l'accélaration
         const a = Fres.scale(1 / matiere.m);
-
+        matiere.a = a;
+    });
+    matieres.forEach(matiere => {
         // Mettre à jour la vitesse
-        matiere.v = matiere.v.add(a.scale(updateInterval));
+        matiere.v = matiere.v.add(matiere.a.scale(updateInterval * echelleTemps));
 
         // Mettre à jour la position
-        matiere.r = matiere.r.add(matiere.v.scale(updateInterval));
-
+        matiere.r = matiere.r.add(matiere.v.scale(updateInterval * echelleTemps));
     });
 }, updateInterval * 1000);
