@@ -2,7 +2,7 @@ import { Matiere } from "./Matiere.js";
 import { Vector2D } from "./Vector.js";
 
 // Référentiel arbitraire
-const sunPosition = new Vector2D(5e11, 8e11);
+const sunPosition = new Vector2D(2e11, 2e11);
 
 // Valeurs
 const ua = 1.50e11; // [m]
