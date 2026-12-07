@@ -1,6 +1,5 @@
 import { gravityForce, coulombForce } from "./physics.js";
 import { Vector2D } from "./Vector.js";
-// import { Matiere } from "./Matiere.js";
 import { sun, earth } from './astres.js';
 
 // Références DOM
@@ -23,28 +22,7 @@ distEchelleImg.height = 25; // [px]
 distEchelleImg.width = Math.min(Math.max(60, 1/echelleDist), canvas.width / 2); // [px]
 distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) / 1000 + ' km: ';
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
-const matieres = [];
-
-// Valeurs au bol pour tester :
-matieres.push(
-    sun, earth
-    /*
-    new Matiere(
-        5.2722e24,
-        0,
-        new Vector2D(2 * 1.50e11, 1.50e11),
-        new Vector2D(0, 2.9722e4),
-        8,
-    ),
-    new Matiere(
-        1.9884e30,
-        8,
-        new Vector2D(1.50e11, 1.50e11),
-        Vector2D.zero,
-        25
-    )
-    */
-);
+const matieres = [sun, earth];
 
 // Boucle de dessin
 setInterval(() => {
