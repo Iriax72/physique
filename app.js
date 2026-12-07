@@ -93,13 +93,13 @@ setInterval(() => {
             && yPos - matiere.radius < canvas.height
         )) return;
         ctx.fillStyle = matiere.color;
-        ctx.beginPath;
+        ctx.beginPath();
         ctx.arc(
-            matiere.r.x / echelleDist - matiere.radius / 2,
-            matiere.r.y / echelleDist - matiere.radius / 2,
+            xPos,
+            yPos,
             matiere.radius,
             0,
-            2 * MathPI
+            2 * Math.PI
         );
         ctx.fill();
     })
