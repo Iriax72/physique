@@ -1,6 +1,7 @@
 import { gravityForce, coulombForce } from "./physics.js";
 import { Vector2D } from "./Vector.js";
-import { Matiere } from "./Matiere.js";
+// import { Matiere } from "./Matiere.js";
+import { sun, earth } from './astres.js';
 
 // Références DOM
 const canvas = document.querySelector('#simulation-canvas');
@@ -26,6 +27,8 @@ const matieres = [];
 
 // Valeurs au bol pour tester :
 matieres.push(
+    sun, earth
+    /*
     new Matiere(
         5.2722e24,
         0,
@@ -40,6 +43,7 @@ matieres.push(
         Vector2D.zero,
         25
     )
+    */
 );
 
 // Boucle de dessin
