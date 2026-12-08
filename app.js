@@ -1,6 +1,6 @@
 import { gravityForce, coulombForce } from "./physics.js";
 import { Vector2D } from "./Vector.js";
-import { sun, earth } from './astres.js';
+import { astres, createAstre } from './astres.js';
 
 // Références DOM
 const canvas = document.querySelector('#simulation-canvas');
@@ -10,6 +10,7 @@ const distEchelleImg = document.querySelector('#dist-img');
 const timeEchelleP = document.querySelector('#time');
 
 // Settings
+const referentiel = new Vector2D(1.5e11, 1.5e11);
 const drawInterval = 0.05; // [s]
 const updateInterval = 0.05; // [s]
 const echelleDist = 10e8; // [m/px]
@@ -22,7 +23,10 @@ distEchelleImg.height = 25; // [px]
 distEchelleImg.width = Math.min(Math.max(60, 1/echelleDist), canvas.width / 2); // [px]
 distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) / 1000 + ' km: ';
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
-const matieres = [sun, earth];
+const matieres = [
+    createAstre(astres.sun, referentiel, Vector2D.zero),
+    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, -2000))
+];
 
 // Boucle de dessin
 setInterval(() => {
