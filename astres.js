@@ -29,5 +29,11 @@ export const astres = {
         q: 0, // [C]
         radius: 6.371e6, // [m]
         color: 'blue'
+    },
+    mars: {
+        m: 6.418e23, // [kg],
+        q: 0, // [C]
+        radius: 3.3895e6, // [m]
+        color: 'red'
     }
 };

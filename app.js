@@ -12,7 +12,7 @@ const rayonEchelleImg = document.querySelector('#rayon-img');
 const timeEchelleP = document.querySelector('#time');
 
 // Settings
-const referentiel = new Vector2D(1.5e11, 1.5e11);
+const referentiel = new Vector2D(0, 0);
 const drawInterval = 0.05; // [s]
 const updateInterval = 0.05; // [s]
 const echelleDist = 5e8; // [m/px]
@@ -35,7 +35,8 @@ timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 
 const matieres = [
     createAstre(astres.sun, referentiel, Vector2D.zero),
-    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, -2.9722e4))
+    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, 2.9722e4)),
+    createAstre(astres.mars, referentiel.add(new Vector2D(0, 2.279e11)), new Vector2D(2.41e4, 0))
 ];
 
 // Boucle de dessin
