@@ -21,13 +21,13 @@ export const astres = {
     sun: {
         m: 1.9884e30, // [kg]
         q: 77, // [C]
-        radius: 25, // [px]
+        radius: 6.9634e8, // [m]
         color: "orange"
     },
     earth: {
         m: 5.2722e24, // [kg]
         q: 0, // [C]
-        radius: 5, // [px]
+        radius: 6.371e6, // [m]
         color: 'blue'
     }
 };
