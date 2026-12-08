@@ -29,7 +29,7 @@ distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) / 1000 + ' km (
 
 rayonEchelleImg.height = 25; // [px]
 rayonEchelleImg.width = Math.min(Math.max(60, 1/echelleRayons), canvas.width / 2); // [px]
-rayonEchelleSpan.innerText = (rayonEchelleImg * rayonEchelleImg.width) / 1000 + ' km (rayons): ';
+rayonEchelleSpan.innerText = (echelleRayons * rayonEchelleImg.width) / 1000 + ' km (rayons): ';
 
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 
