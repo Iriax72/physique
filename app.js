@@ -15,7 +15,7 @@ const timeEchelleP = document.querySelector('#time');
 const referentiel = new Vector2D(1.5e11, 1.5e11);
 const drawInterval = 0.05; // [s]
 const updateInterval = 0.05; // [s]
-const echelleDist = 2e9; // [m/px]
+const echelleDist = 5e8; // [m/px]
 const echelleRayons = 4e6; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
 
