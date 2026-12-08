@@ -25,7 +25,7 @@ distEchelleSpan.innerText = (echelleDist * distEchelleImg.width) / 1000 + ' km: 
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 const matieres = [
     createAstre(astres.sun, referentiel, Vector2D.zero),
-    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, -2000))
+    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, -2.9722e4))
 ];
 
 // Boucle de dessin
