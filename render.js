@@ -1,6 +1,6 @@
 import { gravityForce, coulombForce } from "./physics.js";
 import { Vector2D } from "./Vector.js";
-import { astres, createAstre } from './astres.js';
+import { astres as astreData, createAstre } from './astres.js';
 
 // Références DOM
 const canvas = document.querySelector('#simulation-canvas');
@@ -33,9 +33,9 @@ rayonEchelleSpan.innerText = (echelleRayons * rayonEchelleImg.width) / 1000 + ' 
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 
 const astres = [
-    createAstre(astres.sun, new Vector2D(0, 0), Vector2D.zero),
-    createAstre(astres.earth, new Vector2D(1.5e11, 0), new Vector2D(0, 2.9722e4)),
-    createAstre(astres.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0))
+    createAstre(astreData.sun, new Vector2D(0, 0), Vector2D.zero),
+    createAstre(astreData.earth, new Vector2D(1.5e11, 0), new Vector2D(0, 2.9722e4)),
+    createAstre(astreData.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0))
 ];
 
 // Boucle de dessin
