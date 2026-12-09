@@ -45,7 +45,7 @@ export const astres = {
     moon: {
         m: 7.35e22, // [kg]
         q: 0, // [C]
-        radius: 1.7374e3, // [m]
+        radius: 1.7374e6, // [m]
         color: 'grey'
     },
     mars: {

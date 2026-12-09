@@ -37,7 +37,7 @@ const astres = [
     createAstre(astreData.sun, new Vector2D(0, 0), Vector2D.zero),
     createAstre(astreData.earth, new Vector2D(1.5e11, 0), new Vector2D(0, 2.9722e4)),
     createAstre(astreData.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0)),
-    createAstre(astreData.moon, new Vector2D(1.5e11 + 3.844e5, 0), new Vector2D(0, 2.9722e4 + 1.02e3))
+    createAstre(astreData.moon, new Vector2D(1.5e11 + 3.844e8, 0), new Vector2D(0, 2.9722e4 + 1.02e3))
 ];
 
 const trainees = [];
