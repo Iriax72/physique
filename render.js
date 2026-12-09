@@ -8,6 +8,9 @@ const ctx = canvas.getContext('2d');
 
 const settingsBtn = document.querySelector('#settings-btn');
 const settingsDiv = document.querySelector('#settings-div');
+const updateTimeInput = document.querySelector('#update-time-input');
+const traineeLengthInput = document.querySelector('#trainee-length-input');
+const echellleTimeInput = document.querySelector('#echelle-time-input');
 
 const distEchelleSpan = document.querySelector('#dist-span');
 const distEchelleImg = document.querySelector('#dist-img');
@@ -16,14 +19,15 @@ const rayonEchelleImg = document.querySelector('#rayon-img');
 const timeEchelleP = document.querySelector('#time');
 
 // Settings
-const drawInterval = 0.02; // [s]
-const updateInterval = 0.02; // [s]
+let updateInterval = updateTimeInput.value; // [s]
 const echelleDist = 4.5e8; // [m/px]
 const echelleRayons = 3.5e6; // [m/px]
-const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
-const traineeLength = 400; // [ops]
+let echelleTemps = echellleTimeInput.value; // secondes simulées par secondes réeles
+let traineeLength = traineeLengthInput.value; // [ops]
 
 // Init
+let boucle;
+
 resizeCanvas();
 
 distEchelleImg.height = 25; // [px]
@@ -58,8 +62,22 @@ settingsBtn.addEventListener('click', () => {
     }
 });
 
-// Boucle de dessin
-setInterval(() => {
+updateTimeInput.addEventListener('change', () => {
+    updateInterval = updateTimeInput.value
+    boucle = setInterval(
+        () => {update(); draw();},
+        updateInterval * 1000
+    );
+});
+traineeLengthInput.addEventListener('change', () => {
+    traineeLength = traineeLengthInput.value;
+});
+echellleTimeInput.addEventListener('change', () => {
+    echelleTemps = echellleTimeInput.value;
+})
+
+// Fonction de d'affichage
+function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -91,10 +109,10 @@ setInterval(() => {
         );
         ctx.fill();
     })
-}, drawInterval * 1000);
+}
 
-// Boucle de physique
-setInterval(() => {
+// Fonction de physique
+function update() {
     for (let i = 0; i < astres.length; i++) {
         trainees[i] = [astres[i].r, ...trainees[i]];
         if (trainees[i].length > traineeLength) {
@@ -121,4 +139,10 @@ setInterval(() => {
         // Mettre à jour la position
         astre.r = astre.r.add(astre.v.scale(updateInterval * echelleTemps));
     });
-}, updateInterval * 1000);
+}
+
+// Boucle principale
+boucle = setInterval(
+    () => {update(); draw();},
+    updateTimeInput.value * 1000
+);
