@@ -1,4 +1,4 @@
-import { Matiere } from "./Matiere.js";
+// import { Matiere } from "./Matiere.js";
 
 /*
 // Valeurs
@@ -6,8 +6,20 @@ const ua = 1.50e11; // [m]
 const earthSpeed = 2.9722e4; // [m/s] par rapport au soleil
 */
 
+class Astre {
+    a;
+    constructor(m, q, r, v, radius, color="white") {
+        this.m = m;
+        this.q = q;
+        this.r = r;
+        this.v = v;
+        this.radius = radius;
+        this.color = color;
+    }
+}
+
 export function createAstre(astre, r, v) {
-    return new Matiere(
+    return new Astre(
         astre.m,
         astre.q,
         r,

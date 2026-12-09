@@ -12,7 +12,6 @@ const rayonEchelleImg = document.querySelector('#rayon-img');
 const timeEchelleP = document.querySelector('#time');
 
 // Settings
-const referentiel = new Vector2D(0, 0);
 const drawInterval = 0.05; // [s]
 const updateInterval = 0.05; // [s]
 const echelleDist = 5e8; // [m/px]
@@ -33,10 +32,10 @@ rayonEchelleSpan.innerText = (echelleRayons * rayonEchelleImg.width) / 1000 + ' 
 
 timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 
-const matieres = [
-    createAstre(astres.sun, referentiel, Vector2D.zero),
-    createAstre(astres.earth, referentiel.add(new Vector2D(1.5e11, 0)), new Vector2D(0, 2.9722e4)),
-    createAstre(astres.mars, referentiel.add(new Vector2D(0, 2.279e11)), new Vector2D(2.41e4, 0))
+const astres = [
+    createAstre(astres.sun, new Vector2D(0, 0), Vector2D.zero),
+    createAstre(astres.earth, new Vector2D(1.5e11, 0), new Vector2D(0, 2.9722e4)),
+    createAstre(astres.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0))
 ];
 
 // Boucle de dessin
@@ -45,21 +44,21 @@ setInterval(() => {
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
 
-    matieres.forEach(matiere => {
-        const xPos = matiere.r.x / echelleDist;
-        const yPos = matiere.r.y / echelleDist;
+    astres.forEach(astre => {
+        const xPos = astre.r.x / echelleDist;
+        const yPos = astre.r.y / echelleDist;
         if (!(
-            0 < xPos + matiere.radius
-            && xPos - matiere.radius < canvas.width
-            && 0 < yPos + matiere.radius
-            && yPos - matiere.radius < canvas.height
+            0 < xPos + astre.radius
+            && xPos - astre.radius < canvas.width
+            && 0 < yPos + astre.radius
+            && yPos - astre.radius < canvas.height
         )) return;
-        ctx.fillStyle = matiere.color;
+        ctx.fillStyle = astre.color;
         ctx.beginPath();
         ctx.arc(
             xPos,
             yPos,
-            matiere.radius / echelleRayons,
+            astre.radius / echelleRayons,
             0,
             2 * Math.PI
         );
@@ -69,23 +68,23 @@ setInterval(() => {
 
 // Boucle de physique
 setInterval(() => {
-    matieres.forEach(matiere => {
+    astres.forEach(astre => {
         // Calculer les forces
         let Fres = Vector2D.zero;
-        matieres.filter(m => m !== matiere).forEach(m => {
-            Fres = Fres.add(gravityForce(m, matiere));
-            Fres = Fres.add(coulombForce(m, matiere));
+        astres.filter(m => m !== astre).forEach(m => {
+            Fres = Fres.add(gravityForce(m, astre));
+            Fres = Fres.add(coulombForce(m, astre));
         });
 
         // Calculer l'accélaration
-        const a = Fres.scale(1 / matiere.m);
-        matiere.a = a;
+        const a = Fres.scale(1 / astre.m);
+        astre.a = a;
     });
-    matieres.forEach(matiere => {
+    astres.forEach(astre => {
         // Mettre à jour la vitesse
-        matiere.v = matiere.v.add(matiere.a.scale(updateInterval * echelleTemps));
+        astre.v = astre.v.add(astre.a.scale(updateInterval * echelleTemps));
 
         // Mettre à jour la position
-        matiere.r = matiere.r.add(matiere.v.scale(updateInterval * echelleTemps));
+        astre.r = astre.r.add(astre.v.scale(updateInterval * echelleTemps));
     });
 }, updateInterval * 1000);
