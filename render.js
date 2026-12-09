@@ -12,8 +12,8 @@ const rayonEchelleImg = document.querySelector('#rayon-img');
 const timeEchelleP = document.querySelector('#time');
 
 // Settings
-const drawInterval = 0.05; // [s]
-const updateInterval = 0.05; // [s]
+const drawInterval = 0.02; // [s]
+const updateInterval = 0.02; // [s]
 const echelleDist = 5e8; // [m/px]
 const echelleRayons = 4e6; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
