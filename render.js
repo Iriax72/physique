@@ -58,11 +58,11 @@ setInterval(() => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < trainees.length; i++) {
-        ctx.fillStyle = 'rgba(255, 255, 255, ' + (1 -  trainees[i].length / trainees.length) + ')';
-        trainees[i].forEach(pos => {
-            ctx.fillRect(pos.x / echelleDist, pos.y / echelleDist, 1, 1);
-        });
-    };
+        for (let j = 0; j < trainees[i].length; j++) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${1 - j / trainees[i].length})`;
+            ctx.fillRect(trainees[i][j].x / echelleDist, trainees[i][j].y / echelleDist, 1, 1);
+        }
+    }
 
     astres.forEach(astre => {
         const xPos = astre.r.x / echelleDist;
