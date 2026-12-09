@@ -63,7 +63,8 @@ settingsBtn.addEventListener('click', () => {
 });
 
 updateTimeInput.addEventListener('change', () => {
-    updateInterval = updateTimeInput.value
+    clearInterval(boucle);
+    updateInterval = updateTimeInput.value;
     boucle = setInterval(
         () => {update(); draw();},
         updateInterval * 1000
@@ -74,6 +75,7 @@ traineeLengthInput.addEventListener('change', () => {
 });
 echellleTimeInput.addEventListener('change', () => {
     echelleTemps = echellleTimeInput.value;
+    timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 })
 
 // Fonction de d'affichage
