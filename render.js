@@ -17,6 +17,7 @@ const updateInterval = 0.05; // [s]
 const echelleDist = 5e8; // [m/px]
 const echelleRayons = 4e6; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
+const traineeLength = 400; // [ops]
 
 // Init
 canvas.width = window.innerWidth;
@@ -38,11 +39,32 @@ const astres = [
     createAstre(astreData.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0))
 ];
 
+const trainees = [];
+for (let i = 0; i < astres.length; i++) {
+    trainees.push([]);
+}
+
 // Boucle de dessin
 setInterval(() => {
+    /*
+    for (let i = 0; i < astres.length; i++) {
+        trainees[i] = [astres[i].r, ...trainees[i]];
+        if (trainees[i].length > traineeLength) {
+            trainees[i].pop();
+        }
+    }
+    */
+
     ctx.clearRect(0, 0, canvas.clientWidth, canvas.height);
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
+
+    for (let i = 0; i < trainees.length; i++) {
+        ctx.fillStyle = 'rgba(1, 1, 1, ' + (1 -  i / trainees.length) + ')';
+        trainees[i].forEach(pos => {
+            ctx.fillRect(pos.x / echelleDist, pos.y / echelleDist, 1, 1);
+        });
+    };
 
     astres.forEach(astre => {
         const xPos = astre.r.x / echelleDist;
@@ -68,6 +90,13 @@ setInterval(() => {
 
 // Boucle de physique
 setInterval(() => {
+    for (let i = 0; i < astres.length; i++) {
+        trainees[i] = [astres[i].r, ...trainees[i]];
+        if (trainees[i].length > traineeLength) {
+            trainees[i].pop();
+        }
+    }
+
     astres.forEach(astre => {
         // Calculer les forces
         let Fres = Vector2D.zero;
