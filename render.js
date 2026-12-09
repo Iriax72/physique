@@ -60,7 +60,7 @@ setInterval(() => {
     ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
 
     for (let i = 0; i < trainees.length; i++) {
-        ctx.fillStyle = 'rgba(1, 1, 1, ' + (1 -  i / trainees.length) + ')';
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + (1 -  trainees[i].length / trainees.length) + ')';
         trainees[i].forEach(pos => {
             ctx.fillRect(pos.x / echelleDist, pos.y / echelleDist, 1, 1);
         });
