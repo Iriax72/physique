@@ -66,7 +66,7 @@ setInterval(() => {
 
     astres.forEach(astre => {
         const xPos = astre.r.x / echelleDist;
-        const yPos = canvas.height / astre.r.y / echelleDist;
+        const yPos = astre.r.y / echelleDist;
         if (!(
             0 < xPos + astre.radius
             && xPos - astre.radius < canvas.width
