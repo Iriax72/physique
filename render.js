@@ -14,8 +14,8 @@ const timeEchelleP = document.querySelector('#time');
 // Settings
 const drawInterval = 0.02; // [s]
 const updateInterval = 0.02; // [s]
-const echelleDist = 5e8; // [m/px]
-const echelleRayons = 4e6; // [m/px]
+const echelleDist = 4.5e8; // [m/px]
+const echelleRayons = 3.5e6; // [m/px]
 const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réeles
 const traineeLength = 400; // [ops]
 
@@ -36,7 +36,8 @@ timeEchelleP.innerText = 'Temps: x' + echelleTemps;
 const astres = [
     createAstre(astreData.sun, new Vector2D(0, 0), Vector2D.zero),
     createAstre(astreData.earth, new Vector2D(1.5e11, 0), new Vector2D(0, 2.9722e4)),
-    createAstre(astreData.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0))
+    createAstre(astreData.mars, new Vector2D(0, 2.279e11), new Vector2D(2.41e4, 0)),
+    createAstre(astreData.moon, new Vector2D(1.5e11 + 3.844e5, 0), new Vector2D(0, 2.9722e4 + 1.02e3))
 ];
 
 const trainees = [];
