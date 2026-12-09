@@ -1,0 +1,25 @@
+import { Vector2D } from "./Vector.js";
+import { astres, createAstre } from "./astres.js";
+
+export const solarSystem = [
+    createAstre(
+        astres.sun,
+        Vector2D.zero,
+        Vector2D.zero
+    ),
+    createAstre(
+        astres.earth,
+        new Vector2D(1.5e11, 0),
+        new Vector2D(0, 2.9722e4)
+    ),
+    createAstre(
+        astres.moon,
+        new Vector2D(0, 2.279e11),
+        new Vector2D(-2.41e4, 0)
+    ),
+    createAstre(
+        astres.mars,
+        new Vector2D(1.5e11 + 3.844e8, 0),
+        new Vector2D(0, 2.9722e4 + 1.02e3)
+    )
+]
