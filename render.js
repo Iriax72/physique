@@ -44,20 +44,18 @@ for (let i = 0; i < astres.length; i++) {
     trainees.push([]);
 }
 
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+
 // Boucle de dessin
 setInterval(() => {
-    /*
-    for (let i = 0; i < astres.length; i++) {
-        trainees[i] = [astres[i].r, ...trainees[i]];
-        if (trainees[i].length > traineeLength) {
-            trainees[i].pop();
-        }
-    }
-    */
-
-    ctx.clearRect(0, 0, canvas.clientWidth, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, canvas.clientWidth, canvas.height);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < trainees.length; i++) {
         ctx.fillStyle = 'rgba(255, 255, 255, ' + (1 -  trainees[i].length / trainees.length) + ')';
@@ -68,7 +66,7 @@ setInterval(() => {
 
     astres.forEach(astre => {
         const xPos = astre.r.x / echelleDist;
-        const yPos = astre.r.y / echelleDist;
+        const yPos = canvas.height / astre.r.y / echelleDist;
         if (!(
             0 < xPos + astre.radius
             && xPos - astre.radius < canvas.width
