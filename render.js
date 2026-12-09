@@ -49,13 +49,14 @@ function resizeCanvas() {
 }
 
 window.addEventListener('resize', resizeCanvas);
+
 settingsBtn.addEventListener('click', () => {
-    if (settingsDiv.classList.includes('hidden')) {
+    if (settingsDiv.classList.contains('hidden')) {
         settingsDiv.classList.remove('hidden');
     } else {
         settingsDiv.classList.add('hidden');
     }
-})
+});
 
 // Boucle de dessin
 setInterval(() => {
