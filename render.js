@@ -5,6 +5,10 @@ import { solarSystem } from './init.js';
 // Références DOM
 const canvas = document.querySelector('#simulation-canvas');
 const ctx = canvas.getContext('2d');
+
+const settingsBtn = document.querySelector('#settings-btn');
+const settingsDiv = document.querySelector('#settings-div');
+
 const distEchelleSpan = document.querySelector('#dist-span');
 const distEchelleImg = document.querySelector('#dist-img');
 const rayonEchelleSpan = document.querySelector('#rayon-span');
@@ -20,8 +24,7 @@ const echelleTemps = 60 * 60 * 24 * 20; // secondes simulées par secondes réel
 const traineeLength = 400; // [ops]
 
 // Init
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+resizeCanvas();
 
 distEchelleImg.height = 25; // [px]
 distEchelleImg.width = Math.min(Math.max(60, 1/echelleDist), canvas.width / 2); // [px]
@@ -46,6 +49,13 @@ function resizeCanvas() {
 }
 
 window.addEventListener('resize', resizeCanvas);
+settingsBtn.addEventListener('click', () => {
+    if (settingsDiv.classList.includes('hidden')) {
+        settingsDiv.classList.remove('hidden');
+    } else {
+        settingsDiv.classList.add('hidden');
+    }
+})
 
 // Boucle de dessin
 setInterval(() => {
