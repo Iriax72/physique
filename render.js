@@ -20,8 +20,8 @@ const timeEchelleP = document.querySelector('#time');
 
 // Settings
 let updateInterval = updateTimeInput.value; // [s]
-const echelleDist = 4.5e8; // [m/px]
-const echelleRayons = 3.5e6; // [m/px]
+const echelleDist = 4e8; // [m/px]
+const echelleRayons = 4e6; // [m/px]
 let echelleTemps = echellleTimeInput.value; // secondes simulées par secondes réeles
 let traineeLength = traineeLengthInput.value; // [ops]
 
@@ -84,33 +84,34 @@ function draw() {
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    for (let i = 0; i < trainees.length; i++) {
-        for (let j = 0; j < trainees[i].length; j++) {
-            ctx.fillStyle = `rgba(255, 255, 255, ${1 - j / trainees[i].length})`;
-            ctx.fillRect(trainees[i][j].x / echelleDist, trainees[i][j].y / echelleDist, 1, 1);
-        }
-    }
-
     astres.forEach(astre => {
         const xPos = astre.r.x / echelleDist;
         const yPos = astre.r.y / echelleDist;
+        const drawRadius = astre.radius / echelleRayons;
         if (!(
-            0 < xPos + astre.radius
-            && xPos - astre.radius < canvas.width
-            && 0 < yPos + astre.radius
-            && yPos - astre.radius < canvas.height
+            0 < xPos + drawRadius
+            && xPos - drawRadius < canvas.width
+            && 0 < yPos + drawRadius
+            && yPos - drawRadius < canvas.height
         )) return;
         ctx.fillStyle = astre.color;
         ctx.beginPath();
         ctx.arc(
             xPos,
             yPos,
-            astre.radius / echelleRayons,
+            drawRadius,
             0,
             2 * Math.PI
         );
         ctx.fill();
     })
+
+    for (let i = 0; i < trainees.length; i++) {
+        for (let j = 0; j < trainees[i].length; j++) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${1 - j / trainees[i].length})`;
+            ctx.fillRect(trainees[i][j].x / echelleDist, trainees[i][j].y / echelleDist, 1, 1);
+        }
+    }
 }
 
 // Fonction de physique
