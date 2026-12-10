@@ -30,31 +30,31 @@ export function createAstre(astre, r, v) {
 }
 
 export const astres = {
-    sun: {
+    Sun: {
         m: 1.9884e30, // [kg]
         q: 77, // [C]
         radius: 6.9634e8, // [m]
         color: "orange"
     },
-    mercury: {
+    Mercury: {
         m: 3.30104e23, // [kg]
         q: 0, // [C]
         radius: 2.4397e6, // [m]
         color: 'lightgrey'
     },
-    earth: {
+    Earth: {
         m: 5.2722e24, // [kg]
         q: 0, // [C]
         radius: 6.371e6, // [m]
         color: 'blue'
     },
-    moon: {
+    Moon: {
         m: 7.35e22, // [kg]
         q: 0, // [C]
         radius: 1.7374e6, // [m]
         color: 'grey'
     },
-    mars: {
+    Mars: {
         m: 6.418e23, // [kg],
         q: 0, // [C]
         radius: 3.3895e6, // [m]

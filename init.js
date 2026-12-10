@@ -3,27 +3,27 @@ import { astres, createAstre } from "./astres.js";
 
 export const solarSystem = [
     createAstre(
-        astres.sun,
+        astres.Sun,
         Vector2D.zero,
         Vector2D.zero
     ),
     createAstre(
-        astres.mercury,
+        astres.Mercury,
         new Vector2D(4.6e10, 0),
         new Vector2D(0, 5.898e4)
     ),
     createAstre(
-        astres.earth,
+        astres.Earth,
         new Vector2D(1.5e11, 0),
         new Vector2D(0, 2.9722e4)
     ),
     createAstre(
-        astres.mars,
+        astres.Mars,
         new Vector2D(0, 2.279e11),
         new Vector2D(-2.41e4, 0)
     ),
     createAstre(
-        astres.moon,
+        astres.Moon,
         new Vector2D(1.5e11 + 3.844e8, 0),
         new Vector2D(0, 2.9722e4 + 1.02e3)
     )
