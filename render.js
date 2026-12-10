@@ -117,7 +117,7 @@ function draw() {
 function update() {
     for (let i = 0; i < astres.length; i++) {
         trainees[i] = [astres[i].r, ...trainees[i]];
-        if (trainees[i].length > traineeLength) {
+        while (trainees[i].length > traineeLength) {
             trainees[i].pop();
         }
     }
