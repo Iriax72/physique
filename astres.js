@@ -36,6 +36,12 @@ export const astres = {
         radius: 6.9634e8, // [m]
         color: "orange"
     },
+    mercury: {
+        m: 3.30104e23, // [kg]
+        q: 0, // [C]
+        radius: 2.4397e6, // [m]
+        color: 'lightgrey'
+    },
     earth: {
         m: 5.2722e24, // [kg]
         q: 0, // [C]
