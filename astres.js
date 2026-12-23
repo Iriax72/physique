@@ -45,7 +45,7 @@ export const astres = {
     Venus: {
         m: 4.86732e24, // [kg]
         q: 0, // [C]
-        radius: 6.0518e6; // [m]
+        radius: 6.0518e6, // [m]
         color: 'orange'
     },
     Earth: {
