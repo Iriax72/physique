@@ -42,6 +42,12 @@ export const astres = {
         radius: 2.4397e6, // [m]
         color: 'lightgrey'
     },
+    Venus: {
+        m: 4.86732e24, // [kg]
+        q: 0, // [C]
+        radius: 6.0518e6; // [m]
+        color: 'orange'
+    },
     Earth: {
         m: 5.2722e24, // [kg]
         q: 0, // [C]
@@ -59,5 +65,11 @@ export const astres = {
         q: 0, // [C]
         radius: 3.3895e6, // [m]
         color: 'red'
+    },
+    Jupiter: {
+        m: 1.89813e27, // [kg]
+        q: 0, // [C]
+        radius: 7.1492e7, // [m]
+        color: 'orange'
     }
 };
